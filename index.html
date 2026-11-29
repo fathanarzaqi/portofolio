@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f5f5ef" />
+    <meta
+      name="description"
+      content="Portofolio Fathan Arzaqi, mahasiswa Teknik Informatika di Universitas Muhammadiyah Surakarta."
+    />
+    <title>Fathan Arzaqi — Portofolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <nav class="nav shell" aria-label="Navigasi utama">
+        <a class="brand" href="#beranda"
+          ><span class="brand-mark">FA</span
+          ><span id="nav-name">Fathan Arzaqi</span></a
+        >
+        <div class="nav-links">
+          <a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a
+          ><a href="#pengalaman">Pengalaman</a><a href="#karya">Karya</a
+          ><a href="#sertifikat">Sertifikat</a>
+        </div>
+        <div class="nav-actions">
+          <button
+            class="button button-outline"
+            id="print-button"
+            type="button"
+            title="Cetak atau simpan halaman sebagai PDF"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path
+                d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
+              />
+            </svg>
+            Cetak CV
+          </button>
+          <button class="button button-dark" id="open-editor" type="button">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <path d="m14 6 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z" />
+            </svg>
+            Edit profil
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="portfolio-sections" aria-live="polite"></main>
+
+    <footer>
+      <div class="footer-inner shell">
+        <span
+          >© <span id="current-year"></span>
+          <span id="footer-name">Fathan Arzaqi</span></span
+        ><span>Dibuat dengan rasa ingin tahu dan JavaScript.</span>
+      </div>
+    </footer>
+
+    <dialog id="profile-editor" aria-labelledby="editor-title">
+      <div class="editor-header">
+        <div>
+          <p class="section-kicker">Pengaturan portofolio</p>
+          <h2 id="editor-title">Edit data diri</h2>
+          <p>Perubahan tersimpan di browser pada perangkat ini.</p>
+        </div>
+        <button
+          class="icon-button"
+          id="close-editor"
+          type="button"
+          aria-label="Tutup editor"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            aria-hidden="true"
+          >
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        </button>
+      </div>
+      <form class="editor-form" id="profile-form">
+        <div class="form-grid">
+          <div class="field">
+            <label for="input-name">Nama lengkap</label
+            ><input id="input-name" name="name" maxlength="60" required />
+          </div>
+          <div class="field">
+            <label for="input-role">Bidang / gelar</label
+            ><input id="input-role" name="role" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="input-email">Email</label
+            ><input
+              id="input-email"
+              name="email"
+              type="email"
+              maxlength="100"
+            />
+          </div>
+          <div class="field">
+            <label for="input-location">Domisili</label
+            ><input id="input-location" name="location" maxlength="80" />
+          </div>
+          <div class="field">
+            <label for="input-school">Perguruan tinggi</label
+            ><input id="input-school" name="school" maxlength="100" />
+          </div>
+          <div class="field">
+            <label for="input-organization">Organisasi</label
+            ><input
+              id="input-organization"
+              name="organization"
+              maxlength="100"
+            />
+          </div>
+          <div class="field">
+            <label for="input-link">Tautan profil profesional</label
+            ><input
+              id="input-link"
+              name="social"
+              type="url"
+              placeholder="https://..."
+              maxlength="200"
+            />
+          </div>
+          <div class="field field-wide">
+            <label for="input-bio">Deskripsi singkat (bagian utama)</label
+            ><textarea id="input-bio" name="bio" maxlength="300"></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="input-about">Tentang saya</label
+            ><textarea id="input-about" name="about" maxlength="500"></textarea>
+          </div>
+          <div class="field field-wide">
+            <label for="input-photo">Foto profil (opsional)</label
+            ><input
+              id="input-photo"
+              name="photo"
+              type="file"
+              accept="image/*"
+            /><span class="form-note"
+              >Pilih foto dari perangkat. Foto disimpan secara lokal di browser
+              ini.</span
+            >
+          </div>
+        </div>
+        <p class="form-note">
+          Untuk mengembalikan data contoh awal, gunakan tombol “Pulihkan
+          contoh”.
+        </p>
+        <div class="editor-footer">
+          <button class="button" id="reset-profile" type="button">
+            Pulihkan contoh</button
+          ><button class="button button-dark" type="submit">
+            Simpan perubahan
+          </button>
+        </div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
