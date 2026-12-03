@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f5f5ef" />
+    <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
       content="Portofolio Fathan Arzaqi, mahasiswa Teknik Informatika di Universitas Muhammadiyah Surakarta."
@@ -12,7 +12,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -20,46 +20,81 @@
   <body>
     <header class="topbar">
       <nav class="nav shell" aria-label="Navigasi utama">
-        <a class="brand" href="#beranda"
-          ><span class="brand-mark">FA</span
-          ><span id="nav-name">Fathan Arzaqi</span></a
-        >
-        <div class="nav-links">
-          <a href="#tentang">Tentang</a><a href="#pendidikan">Pendidikan</a
-          ><a href="#pengalaman">Pengalaman</a><a href="#karya">Karya</a
-          ><a href="#sertifikat">Sertifikat</a>
+        <a class="brand" href="#beranda">
+          <span class="brand-circle" aria-hidden="true"></span>
+          <span class="brand-text" id="nav-name"
+            ><span class="brand-lead">FA</span
+            ><span class="brand-rest">THAN ARZAQI</span></span
+          >
+        </a>
+        <div class="nav-links" id="nav-links">
+          <a class="is-active" href="#beranda">Beranda</a>
+          <span class="nav-sep" aria-hidden="true">-</span>
+          <a href="#tentang">Tentang</a>
+          <span class="nav-sep" aria-hidden="true">-</span>
+          <a href="#pendidikan">Pendidikan</a>
+          <span class="nav-sep" aria-hidden="true">-</span>
+          <a href="#pengalaman">Pengalaman</a>
+          <span class="nav-sep" aria-hidden="true">-</span>
+          <a href="#karya">Karya</a>
+          <span class="nav-sep" aria-hidden="true">-</span>
+          <a href="#sertifikat">Sertifikat</a>
         </div>
         <div class="nav-actions">
           <button
-            class="button button-outline"
+            class="icon-action"
             id="print-button"
             type="button"
             title="Cetak atau simpan halaman sebagai PDF"
+            aria-label="Cetak CV"
           >
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.7"
+              stroke-width="1.8"
               aria-hidden="true"
             >
               <path
                 d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"
               />
             </svg>
-            Cetak CV
           </button>
-          <button class="button button-dark" id="open-editor" type="button">
+          <button
+            class="icon-action"
+            id="open-editor"
+            type="button"
+            title="Edit data profil"
+            aria-label="Edit profil"
+          >
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              stroke-width="1.7"
+              stroke-width="1.8"
               aria-hidden="true"
             >
               <path d="m14 6 4 4M4 20l4-.8L19 8a2.1 2.1 0 0 0-3-3L5 16z" />
             </svg>
-            Edit profil
+          </button>
+          <a class="button button-pill" href="#kontak">Kontak</a>
+          <button
+            class="icon-action nav-toggle"
+            id="nav-toggle"
+            type="button"
+            aria-label="Buka menu navigasi"
+            aria-expanded="false"
+            aria-controls="nav-links"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.9"
+              aria-hidden="true"
+            >
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
           </button>
         </div>
       </nav>

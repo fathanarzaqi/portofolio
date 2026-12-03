@@ -20,14 +20,31 @@ function safeUrl(value) {
   }
 }
 
+function renderBrandName(name) {
+  const navName = document.querySelector("#nav-name");
+  const cleanName = (name || "Fathan Arzaqi").trim().toUpperCase();
+  const lead = document.createElement("span");
+  lead.className = "brand-lead";
+  lead.textContent = cleanName.slice(0, 2);
+
+  const rest = document.createElement("span");
+  rest.className = "brand-rest";
+  rest.textContent = cleanName.slice(2);
+
+  navName.replaceChildren(lead, rest);
+}
+
 function renderProfile(profile) {
   document.title = `${profile.name} — Portofolio`;
   document.querySelector('meta[name="description"]').content =
     `Portofolio ${profile.name}, ${profile.role}.`;
-  document.querySelector("#nav-name").textContent = profile.name;
-  document.querySelector("#hero-name").textContent = `${profile.name}.`;
+  renderBrandName(profile.name);
+  document.querySelector("#hero-name").textContent = profile.name;
+  document.querySelector("#hero-role").textContent = profile.role;
   document.querySelector("#hero-bio").textContent = profile.bio;
   document.querySelector("#hero-school").textContent = profile.school;
+  document.querySelector("#hero-email").textContent = profile.email;
+  document.querySelector("#hero-location").textContent = profile.location;
   document.querySelector("#portrait-name").textContent = profile.name;
   document.querySelector("#portrait-role").textContent = profile.role;
   document.querySelector("#about-lead").textContent =
@@ -43,16 +60,35 @@ function renderProfile(profile) {
   document.querySelector("#footer-name").textContent = profile.name;
 
   const emailHref = `mailto:${profile.email}`;
-  for (const selector of ["#email-cta", "#contact-email", "#contact-button"]) {
+  for (const selector of [
+    "#email-cta",
+    "#hero-email-btn",
+    "#contact-email",
+    "#contact-button",
+  ]) {
     const link = document.querySelector(selector);
+    if (!link) continue;
     link.href = emailHref;
     if (selector === "#contact-email") link.textContent = profile.email;
   }
 
-  const socialLink = document.querySelector("#contact-social");
   const socialUrl = safeUrl(profile.social);
+  const socialLink = document.querySelector("#contact-social");
   socialLink.href = socialUrl || "#kontak";
   socialLink.hidden = !socialUrl;
+
+  const heroSocialBtn = document.querySelector("#hero-social-btn");
+  if (heroSocialBtn) {
+    if (socialUrl) {
+      heroSocialBtn.href = socialUrl;
+      heroSocialBtn.target = "_blank";
+      heroSocialBtn.rel = "noreferrer";
+    } else {
+      heroSocialBtn.href = "#kontak";
+      heroSocialBtn.removeAttribute("target");
+      heroSocialBtn.removeAttribute("rel");
+    }
+  }
 
   const portrait = document.querySelector("#portrait-frame");
   portrait.replaceChildren();
